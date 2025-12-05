@@ -3,7 +3,7 @@ package com.group10.android10.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
+import android.widget.SearchView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -12,17 +12,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.group10.android10.R;
 import com.group10.android10.model.Album;
 import com.group10.android10.model.PhotoLibrary;
 import com.group10.android10.model.PhotoStorageManager;
 
+import java.util.List;
+
 public class AlbumActivity extends AppCompatActivity {
 
     private PhotoLibrary library;
-
-    private Button add_album;
+    RecyclerView recyclerView;
+    Adapter adapter;
+    SearchView searchView;
 
     private ActivityResultLauncher<Intent> addAlbumLauncher;
 
@@ -54,6 +59,30 @@ public class AlbumActivity extends AppCompatActivity {
         );
 
         loadFile();
+
+        recyclerView = findViewById(R.id.recycler_view_albums);
+        searchView = findViewById(R.id.search_view_photo);
+
+        searchView.clearFocus();
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                return false;
+            }
+        });
+
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(AlbumActivity.this, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        List<Album> albums = library.getAlbums();
+
+        adapter = new Adapter(AlbumActivity.this, albums);
+        recyclerView.setAdapter(adapter);
+
 
     }
 

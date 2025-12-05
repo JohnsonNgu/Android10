@@ -13,21 +13,21 @@ public class Album implements Serializable {
 
     private String albumName;
 
-    private Photo thumbnail;
+    private String thumbnailPath;
 
     public Album(String albumName) {
         this.albumName = albumName;
         photos = new ArrayList<>();
-        thumbnail = null;
+        thumbnailPath = null;
     }
 
     public Album(List<Photo> photos, String albumName) {
         this.photos = photos;
         this.albumName = albumName;
         if (photos != null && !photos.isEmpty()) {
-            thumbnail = photos.get(0);
+            thumbnailPath = photos.get(0).getFilePath();
         } else  {
-            thumbnail = null;
+            thumbnailPath = null;
         }
     }
 
@@ -65,20 +65,12 @@ public class Album implements Serializable {
         photos.add(photo);
     }
 
-    public Photo getThumbnail() {
-        if (photos.contains(thumbnail)) {
-            return thumbnail;
-        }
-        if (!photos.isEmpty()) {
-            thumbnail = photos.get(0);
-            return thumbnail;
-        }
-        thumbnail = null;
-        return null;
+    public String getThumbnailPath() {
+        return thumbnailPath;
     }
 
-    public void setThumbnail(Photo thumbnail) {
-        this.thumbnail = thumbnail;
+    public void setThumbnailPath(String thumbnailPath) {
+        this.thumbnailPath = thumbnailPath;
     }
 
     public boolean hasFile(Photo photo) {
@@ -124,6 +116,6 @@ public class Album implements Serializable {
             return false;
         }
         Album album = (Album) o;
-        return albumName.equals(album.getAlbumName()) && photos.equals(album.getPhotos()) && thumbnail.equals(album.getThumbnail());
+        return albumName.equals(album.getAlbumName()) && photos.equals(album.getPhotos()) && thumbnailPath.equals(album.getThumbnailPath());
     }
 }
