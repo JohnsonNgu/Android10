@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">Android10</string>
+
+    <string name="add_album_duplicate">This album name already exists.</string>
+    <string name="add_album_success">The album was created.</string>
 </resources>

@@ -1,0 +1,69 @@
+package com.group10.android10.activity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.group10.android10.R;
+import com.group10.android10.model.Album;
+import com.group10.android10.model.PhotoLibrary;
+import com.group10.android10.model.PhotoStorageManager;
+
+public class AlbumActivity extends AppCompatActivity {
+
+    private PhotoLibrary library;
+
+    private Button add_album;
+
+    private ActivityResultLauncher<Intent> addAlbumLauncher;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.album_activity);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.album), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        addAlbumLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    Intent data = result.getData();
+                    if (data != null) {
+                        String albumName = data.getStringExtra(AddAlbumActivity.ALBUM_NAME);
+                        Album album = new Album(albumName);
+                        library.addAlbum(album);
+
+                        PhotoStorageManager.saveFile(this);
+                    }
+                }
+            }
+        );
+
+        loadFile();
+
+    }
+
+    private void loadFile() {
+        library = PhotoStorageManager.loadFile(this);
+    }
+
+    public void addAlbumButtonClick(View view) {
+        Intent intent = new Intent(this, AddAlbumActivity.class);
+
+        addAlbumLauncher.launch(intent);
+    }
+}
