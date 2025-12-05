@@ -34,8 +34,16 @@ public class PhotoLibrary implements Serializable {
         albums.add(album);
     }
 
-    public void removeAlbum(Album album) {
-        albums.remove(album);
+    public void removeAlbum(String albumName) {
+
+        albums.remove(findAlbum(albumName));
+    }
+
+    public void renameAlbum(String oldAlbum, String albumName) {
+        Album a = findAlbum(oldAlbum);
+        if (a != null) {
+            a.renameAlbum(albumName);
+        }
     }
 
     public Album findAlbum(String albumName) {

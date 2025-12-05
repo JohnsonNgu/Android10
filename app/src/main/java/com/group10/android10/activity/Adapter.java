@@ -23,15 +23,22 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
 
     private Context context;
     private List<Album> albumList;
+    private OnAlbumEditListener editListener;
 
     public void setSearchList(List<Album> albumList) {
         this.albumList = albumList;
         notifyDataSetChanged();
     }
 
-    public Adapter(Context context, List<Album> albumList) {
+    public void updateView(List<Album> albumList) {
+        this.albumList = albumList;
+        notifyDataSetChanged();
+    }
+
+    public Adapter(Context context, List<Album> albumList, OnAlbumEditListener editListener) {
         this.context = context;
         this.albumList = albumList;
+        this.editListener = editListener;
     }
 
     @NonNull
@@ -45,7 +52,7 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         String thumbnailPath = albumList.get(position).getThumbnailPath();
         URI uri = null;
-        if (thumbnailPath != null) {
+        if (thumbnailPath != null && !thumbnailPath.isBlank()) {
             uri = URI.create(thumbnailPath);
         }
         int port = 0;
@@ -66,6 +73,10 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
 
                 context.startActivity(intent);
             }
+        });
+
+        holder.recycle_edit.setOnClickListener(v -> {
+            editListener.onEditClick(albumList.get(position));
         });
     }
 

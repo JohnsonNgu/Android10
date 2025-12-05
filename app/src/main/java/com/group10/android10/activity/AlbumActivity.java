@@ -30,6 +30,7 @@ public class AlbumActivity extends AppCompatActivity {
     SearchView searchView;
 
     private ActivityResultLauncher<Intent> addAlbumLauncher;
+    private ActivityResultLauncher<Intent> editAlbumLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,9 +54,32 @@ public class AlbumActivity extends AppCompatActivity {
                         library.addAlbum(album);
 
                         PhotoStorageManager.saveFile(this);
+                        adapter.updateView(library.getAlbums());
                     }
                 }
             }
+        );
+
+        editAlbumLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        Intent data = result.getData();
+                        if (data != null) {
+                            String albumName = data.getStringExtra(EditAlbumActivity.ALBUM_NAME);
+                            String albumRename = data.getStringExtra(EditAlbumActivity.ALBUM_RENAME);
+                            boolean deleteAlbum = data.getBooleanExtra(EditAlbumActivity.DELETE_ALBUM, false);
+                            if (deleteAlbum) {
+                                library.removeAlbum(albumName);
+                            } else if (albumRename != null) {
+                                library.renameAlbum(albumName, albumRename);
+                            }
+
+                            PhotoStorageManager.saveFile(this);
+                            adapter.updateView(library.getAlbums());
+                        }
+                    }
+                }
         );
 
         loadFile();
@@ -80,10 +104,12 @@ public class AlbumActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(gridLayoutManager);
         List<Album> albums = library.getAlbums();
 
-        adapter = new Adapter(AlbumActivity.this, albums);
+        adapter = new Adapter(this, albums, album -> {
+            Intent intent = new Intent(this, EditAlbumActivity.class);
+            intent.putExtra("Album", album);
+            editAlbumLauncher.launch(intent);
+        });
         recyclerView.setAdapter(adapter);
-
-
     }
 
     private void loadFile() {

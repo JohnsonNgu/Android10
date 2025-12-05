@@ -13,12 +13,12 @@ public class Album implements Serializable {
 
     private String albumName;
 
-    private String thumbnailPath;
+    private String thumbnailPath = "";
 
     public Album(String albumName) {
         this.albumName = albumName;
         photos = new ArrayList<>();
-        thumbnailPath = null;
+        thumbnailPath = "";
     }
 
     public Album(List<Photo> photos, String albumName) {
@@ -27,7 +27,7 @@ public class Album implements Serializable {
         if (photos != null && !photos.isEmpty()) {
             thumbnailPath = photos.get(0).getFilePath();
         } else  {
-            thumbnailPath = null;
+            thumbnailPath = "";
         }
     }
 

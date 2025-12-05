@@ -24,7 +24,21 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".activity.PhotoActivity"
+            android:parentActivityName=".activity.AlbumActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.AlbumActivity" />
+        </activity>
+        <activity
             android:name=".activity.AddAlbumActivity"
+            android:parentActivityName=".activity.AlbumActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.AlbumActivity" />
+        </activity>
+        <activity
+            android:name=".activity.EditAlbumActivity"
             android:parentActivityName=".activity.AlbumActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
