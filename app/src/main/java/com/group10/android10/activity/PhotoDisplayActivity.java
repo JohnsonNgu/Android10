@@ -1,6 +1,7 @@
 package com.group10.android10.activity;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +9,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -31,6 +34,9 @@ public class PhotoDisplayActivity extends AppCompatActivity {
     private ImageView imageView;
     private TextView tags;
     private TextView file_name;
+
+    private ActivityResultLauncher<Intent> editTagLauncher;
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -115,6 +121,17 @@ public class PhotoDisplayActivity extends AppCompatActivity {
     }
 
     public void onEditTagsButtonPressed(View view) {
+        Intent intent = new Intent(this, EditTagActivity.class);
+        intent.putExtra("Album", album);
+        intent.putExtra("Photo", photo);
 
+        startActivity(intent);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        tags.setText(photo.getTags().toString());
     }
 }

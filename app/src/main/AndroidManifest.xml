@@ -48,6 +48,20 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".activity.AlbumActivity" />
         </activity>
+        <activity
+            android:name=".activity.EditTagActivity"
+            android:parentActivityName=".activity.AlbumActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.AlbumActivity" />
+        </activity>
+        <activity
+            android:name=".activity.SlideshowActivity"
+            android:parentActivityName=".activity.AlbumActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.AlbumActivity" />
+        </activity>
     </application>
 
 </manifest>

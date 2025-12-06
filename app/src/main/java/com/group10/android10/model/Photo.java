@@ -22,6 +22,8 @@ public class Photo implements Serializable {
         this.filePath = filePath;
         this.caption = "";
         this.tags = new HashMap<>();
+        this.tags.put("location", new ArrayList<>());
+        this.tags.put("person", new ArrayList<>());
 
         File f = new File(filePath.substring(6).replace("%20", " "));
         long time = f.lastModified() / 1000;
@@ -60,6 +62,14 @@ public class Photo implements Serializable {
 
     public void setTags(Map<String, List<String>> tags) {
         this.tags = tags;
+    }
+
+    public void addTag(String key, String value) {
+        tags.get(key).add(value);
+    }
+
+    public void removeTag(String key, String value) {
+        tags.get(key).remove(value);
     }
 
     public boolean hasTag(String key, String value) {

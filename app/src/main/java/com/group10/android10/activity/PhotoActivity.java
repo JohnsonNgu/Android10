@@ -1,5 +1,6 @@
 package com.group10.android10.activity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -100,7 +101,18 @@ public class PhotoActivity extends AppCompatActivity {
     }
 
     public void onSlideshowButtonPressed(View view) {
+        if (album.getPhotos().isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Album is empty, add photos to use slideshow")
+                    .setPositiveButton("Ok", null)
+                    .show();
+            return;
+        }
 
+        Intent intent = new Intent(this, SlideshowActivity.class);
+        intent.putExtra("Album", album);
+
+        startActivity(intent);
     }
 
     @Override
