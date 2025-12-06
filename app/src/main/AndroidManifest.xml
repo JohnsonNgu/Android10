@@ -12,9 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Android10">
         <activity
-            android:name=".activity.Adapter"
-            android:exported="false" />
-        <activity
             android:name=".activity.AlbumActivity"
             android:exported="true">
             <intent-filter>
@@ -45,11 +42,11 @@
                 android:value=".activity.AlbumActivity" />
         </activity>
         <activity
-            android:name=".activity.PhotoActivity"
+            android:name=".activity.PhotoDisplayActivity"
             android:parentActivityName=".activity.AlbumActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activity.AlbumActivity"/>
+                android:value=".activity.AlbumActivity" />
         </activity>
     </application>
 

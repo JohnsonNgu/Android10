@@ -26,7 +26,7 @@ public class AlbumActivity extends AppCompatActivity {
 
     private PhotoLibrary library;
     RecyclerView recyclerView;
-    Adapter adapter;
+    AlbumAdapter albumAdapter;
     SearchView searchView;
 
     private ActivityResultLauncher<Intent> addAlbumLauncher;
@@ -54,7 +54,7 @@ public class AlbumActivity extends AppCompatActivity {
                         library.addAlbum(album);
 
                         PhotoStorageManager.saveFile(this);
-                        adapter.updateView(library.getAlbums());
+                        albumAdapter.updateView(library.getAlbums());
                     }
                 }
             }
@@ -76,7 +76,7 @@ public class AlbumActivity extends AppCompatActivity {
                             }
 
                             PhotoStorageManager.saveFile(this);
-                            adapter.updateView(library.getAlbums());
+                            albumAdapter.updateView(library.getAlbums());
                         }
                     }
                 }
@@ -104,12 +104,12 @@ public class AlbumActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(gridLayoutManager);
         List<Album> albums = library.getAlbums();
 
-        adapter = new Adapter(this, albums, album -> {
+        albumAdapter = new AlbumAdapter(this, albums, album -> {
             Intent intent = new Intent(this, EditAlbumActivity.class);
             intent.putExtra("Album", album);
             editAlbumLauncher.launch(intent);
         });
-        recyclerView.setAdapter(adapter);
+        recyclerView.setAdapter(albumAdapter);
     }
 
     private void loadFile() {
@@ -120,5 +120,12 @@ public class AlbumActivity extends AppCompatActivity {
         Intent intent = new Intent(this, AddAlbumActivity.class);
 
         addAlbumLauncher.launch(intent);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        albumAdapter.updateView(library.getAlbums());
     }
 }

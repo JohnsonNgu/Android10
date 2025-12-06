@@ -2,6 +2,7 @@ package com.group10.android10.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,7 @@ import com.group10.android10.model.Album;
 import java.net.URI;
 import java.util.List;
 
-public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
+public class AlbumAdapter extends RecyclerView.Adapter<AlbumViewHolder> {
 
     private Context context;
     private List<Album> albumList;
@@ -35,7 +36,7 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
         notifyDataSetChanged();
     }
 
-    public Adapter(Context context, List<Album> albumList, OnAlbumEditListener editListener) {
+    public AlbumAdapter(Context context, List<Album> albumList, OnAlbumEditListener editListener) {
         this.context = context;
         this.albumList = albumList;
         this.editListener = editListener;
@@ -43,26 +44,20 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
 
     @NonNull
     @Override
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public AlbumViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.album_recycler_item, parent, false);
-        return new MyViewHolder(view);
+        return new AlbumViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull AlbumViewHolder holder, int position) {
         String thumbnailPath = albumList.get(position).getThumbnailPath();
-        URI uri = null;
+        Uri uri = null;
         if (thumbnailPath != null && !thumbnailPath.isBlank()) {
-            uri = URI.create(thumbnailPath);
-        }
-        int port = 0;
-        if (uri != null) {
-            port = uri.getPort();
-        } else {
-            port = R.drawable.ic_launcher_foreground;
+            uri = Uri.parse(thumbnailPath);
         }
 
-        holder.recycle_image.setImageResource(port);
+        holder.recycle_image.setImageURI(uri);
         holder.recycle_name.setText(albumList.get(position).getAlbumName());
 
         holder.recycle_card.setOnClickListener(new View.OnClickListener() {
@@ -86,13 +81,13 @@ public class Adapter extends RecyclerView.Adapter<MyViewHolder> {
     }
 }
 
-class MyViewHolder extends RecyclerView.ViewHolder {
+class AlbumViewHolder extends RecyclerView.ViewHolder {
 
     ImageView recycle_image;
     TextView recycle_name;
     Button recycle_edit;
     CardView recycle_card;
-    public MyViewHolder(@NonNull View itemView) {
+    public AlbumViewHolder(@NonNull View itemView) {
         super(itemView);
 
         recycle_image = itemView.findViewById(R.id.recycler_album_image);

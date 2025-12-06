@@ -44,12 +44,24 @@ public class Album implements Serializable {
             return;
         }
 
+        if (photos.isEmpty()) {
+            thumbnailPath = photo.getFilePath();
+        }
+
         photos.add(photo);
 
     }
 
     public void removePhoto(Photo photo) {
         photos.remove(photo);
+        if (thumbnailPath.equals(photo.getFilePath())) {
+            if (photos.isEmpty()) {
+                thumbnailPath = "";
+            } else {
+                thumbnailPath = photos.getFirst().getFilePath();
+            }
+        }
+
     }
 
     public void renameAlbum(String newName) {
@@ -82,33 +94,13 @@ public class Album implements Serializable {
         return false;
     }
 
-    public LocalDateTime getEarliestDate() {
-        if (photos.isEmpty()) {
-            return null;
-        }
-
-        Photo earliestPhoto = photos.get(0);
+    public Photo findPhoto(String filePath) {
         for (Photo p : photos) {
-            if (earliestPhoto.getDate().isAfter(p.getDate())) {
-                earliestPhoto = p;
+            if (p.getFilePath().equals(filePath)) {
+                return p;
             }
         }
-        return earliestPhoto.getDate();
-    }
-
-    public LocalDateTime getLatestDate() {
-        if (photos.isEmpty()) {
-            return null;
-        }
-
-        Photo oldestPhoto = photos.get(0);
-        for (Photo p : photos) {
-            if (oldestPhoto.getDate().isBefore(p.getDate())) {
-                oldestPhoto = p;
-            }
-        }
-
-        return oldestPhoto.getDate();
+        return null;
     }
 
     public boolean equals(Object o) {
