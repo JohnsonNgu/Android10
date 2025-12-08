@@ -27,7 +27,6 @@ public class AlbumActivity extends AppCompatActivity {
     private PhotoLibrary library;
     RecyclerView recyclerView;
     AlbumAdapter albumAdapter;
-    SearchView searchView;
 
     private ActivityResultLauncher<Intent> addAlbumLauncher;
     private ActivityResultLauncher<Intent> editAlbumLauncher;
@@ -85,20 +84,7 @@ public class AlbumActivity extends AppCompatActivity {
         loadFile();
 
         recyclerView = findViewById(R.id.recycler_view_albums);
-        searchView = findViewById(R.id.search_view_photo);
 
-        searchView.clearFocus();
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextChange(String newText) {
-                return false;
-            }
-
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                return false;
-            }
-        });
 
         GridLayoutManager gridLayoutManager = new GridLayoutManager(AlbumActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
@@ -120,6 +106,12 @@ public class AlbumActivity extends AppCompatActivity {
         Intent intent = new Intent(this, AddAlbumActivity.class);
 
         addAlbumLauncher.launch(intent);
+    }
+
+    public void onSearchButtonPressed(View view) {
+        Intent intent = new Intent(this, SearchActivity.class);
+
+        startActivity(intent);
     }
 
     @Override

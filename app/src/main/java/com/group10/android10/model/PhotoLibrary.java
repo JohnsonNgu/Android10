@@ -3,7 +3,9 @@ package com.group10.android10.model;
 import java.io.File;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class PhotoLibrary implements Serializable {
 
@@ -54,6 +56,69 @@ public class PhotoLibrary implements Serializable {
         }
 
         return null;
+    }
+
+    public List<Photo> getAllPhotos() {
+        List<Photo> allPhotos = new ArrayList<>();
+        for (Album album : albums) {
+            allPhotos.addAll(album.getPhotos());
+        }
+
+        return allPhotos;
+    }
+
+    public Set<String> getAllTags() {
+        List<Photo> allPhotos = getAllPhotos();
+
+        Set<String> allTags = new HashSet<>();
+
+        for (Photo photo : allPhotos) {
+            for (String key : photo.getTags().keySet()) {
+                for (String value : photo.getTags().get(key)) {
+                    allTags.add(key+"="+value);
+                }
+            }
+        }
+
+        return allTags;
+    }
+
+    public Set<String> getAllTagValues() {
+        List<Photo> allPhotos = getAllPhotos();
+
+        Set<String> allTags = new HashSet<>();
+
+        for (Photo photo : allPhotos) {
+            for (String key : photo.getTags().keySet()) {
+                allTags.addAll(photo.getTags().get(key));
+            }
+        }
+
+        return allTags;
+    }
+
+    public Set<String> getAllTagLocationValues() {
+        List<Photo> allPhotos = getAllPhotos();
+
+        Set<String> allTags = new HashSet<>();
+
+        for (Photo photo : allPhotos) {
+            allTags.addAll(photo.getTags().get("location"));
+        }
+
+        return allTags;
+    }
+
+    public Set<String> getAllTagPersonValues() {
+        List<Photo> allPhotos = getAllPhotos();
+
+        Set<String> allTags = new HashSet<>();
+
+        for (Photo photo : allPhotos) {
+            allTags.addAll(photo.getTags().get("person"));
+        }
+
+        return allTags;
     }
 
 }

@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/slideshow"
+    android:id="@+id/search"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -12,24 +12,36 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
         android:layout_marginTop="14dp"
+        android:onClick="onBackButtonPressed"
         android:text="back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_search"
-        android:layout_width="match_parent"
+        android:id="@+id/search_recycler_view"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="1dp"
-        android:layout_marginTop="1dp"
+        android:scrollbars="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_search_view" />
 
-    <SearchView
+    <AutoCompleteTextView
         android:id="@+id/search_search_view"
         android:layout_width="match_parent"
         android:layout_height="75dp"
-        tools:layout_editor_absoluteX="52dp"
-        tools:layout_editor_absoluteY="72dp" />
+        android:layout_marginTop="10dp"
+        android:hint="Search tags"
+        android:completionThreshold="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/search_back" />
+
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:labelFor="@id/search_search_view"
+        android:text="search"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
