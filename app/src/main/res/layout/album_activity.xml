@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="644dp"
         android:onClick="addAlbumButtonClick"
-        android:text="add_album"
+        android:text="@string/add_album"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:onClick="onSearchButtonPressed"
-        android:text="search"
+        android:text="@string/search"
         app:layout_constraintBottom_toTopOf="@+id/recycler_view_albums"
         app:layout_constraintStart_toStartOf="parent" />
 
