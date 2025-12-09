@@ -17,7 +17,8 @@
             <ImageView
                 android:id="@+id/recycler_album_image"
                 android:layout_width="match_parent"
-                android:layout_height="250dp" />
+                android:layout_height="250dp"
+                android:contentDescription="@string/tOdo" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -28,14 +29,14 @@
                     android:id="@+id/recycler_album_name"
                     android:layout_width="250dp"
                     android:layout_height="match_parent"
-                    android:text="album_name"
+                    android:text="@string/album_name"
                     android:textSize="20sp"/>
 
                 <Button
                     android:id="@+id/recycler_album_edit"
                     android:layout_width="150dp"
                     android:layout_height="match_parent"
-                    android:text="edit" />
+                    android:text="@string/edit" />
             </LinearLayout>
 
         </LinearLayout>
