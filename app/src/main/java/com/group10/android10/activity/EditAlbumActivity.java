@@ -103,12 +103,20 @@ public class EditAlbumActivity extends AppCompatActivity {
     }
 
     public void onDeleteButtonPressed(View view) {
-        Intent resultIntent = new Intent();
-        resultIntent.putExtra(ALBUM_NAME, album.getAlbumName());
-        resultIntent.putExtra(DELETE_ALBUM, true);
 
-        setResult(RESULT_OK, resultIntent);
-        finish();
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Album")
+                .setMessage("Are you sure you want to delete this album?")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    Intent resultIntent = new Intent();
+                    resultIntent.putExtra(ALBUM_NAME, album.getAlbumName());
+                    resultIntent.putExtra(DELETE_ALBUM, true);
+
+                    setResult(RESULT_OK, resultIntent);
+                    finish();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     @Override
