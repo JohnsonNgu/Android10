@@ -63,7 +63,7 @@ public class PhotoDisplayActivity extends AppCompatActivity {
             imageView.setImageURI(uri);
             file_name.setText(new File(uri.getPath()).getName());
             if (!photo.getTags().isEmpty()) {
-                tags.setText(photo.getTags().toString());
+                setTagText();
             }
         }
 
@@ -128,10 +128,27 @@ public class PhotoDisplayActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    private void setTagText() {
+
+        StringBuilder text = new StringBuilder();
+
+        for (String key : photo.getTags().keySet()) {
+            for (String value : photo.getTags().get(key)) {
+                text.append(key + "=" + value + "\n");
+            }
+        }
+
+        if (text.isEmpty()) {
+            text.append("No Tags");
+        }
+
+        tags.setText(text);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
 
-        tags.setText(photo.getTags().toString());
+        setTagText();
     }
 }

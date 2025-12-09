@@ -9,9 +9,10 @@
         android:id="@+id/photo_view_album_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="177dp"
+        android:layout_marginStart="0dp"
         android:layout_marginTop="20dp"
-        android:layout_marginEnd="176dp"
+        android:layout_marginEnd="0dp"
+        android:gravity="center_horizontal"
         android:text="@string/textview"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,22 +23,21 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="36dp"
         android:onClick="onBackButtonPressed"
         android:text="@string/bAck"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/photo_view_album_name"/>
 
     <Button
         android:id="@+id/photo_view_add_photo_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="36dp"
+
         android:layout_marginEnd="16dp"
         android:onClick="onAddPhotoButtonPressed"
         android:text="@string/add_photo"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@+id/photo_view_album_name" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_photos"
@@ -47,7 +47,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/photo_view_add_photo_button" />
+        app:layout_constraintTop_toBottomOf="@+id/photo_view_slideshow_button" />
 
     <Button
         android:id="@+id/photo_view_slideshow_button"

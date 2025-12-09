@@ -21,22 +21,25 @@
         android:layout_width="190dp"
         android:layout_height="173dp"
         android:layout_marginStart="108dp"
-        android:layout_marginTop="112dp"
+        android:layout_marginTop="20dp"
         android:contentDescription="@string/todO"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+
+        app:layout_constraintTop_toBottomOf="@+id/photo_display_file_name"
         app:srcCompat="@drawable/ic_launcher_foreground" />
 
     <TextView
         android:id="@+id/photo_display_file_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="176dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
         android:layout_marginTop="71dp"
-        android:layout_marginBottom="10dp"
+        android:gravity="center_horizontal"
         android:text="@string/textvieW"
         app:layout_constraintBottom_toTopOf="@+id/photo_display_image_view"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="1.0" />
 
@@ -72,15 +75,29 @@
         android:text="@string/edit_tags"
         app:layout_constraintBottom_toTopOf="@+id/photo_display_move_to_button"
         app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/photo_display_tag_list"
+    <ScrollView
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="176dp"
-        android:layout_marginTop="31dp"
-        android:text="@string/no_tags"
+        android:layout_height="350dp"
+        android:scrollbars="vertical"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/photo_display_image_view" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/photo_display_image_view"
+        app:layout_constraintBottom_toTopOf="@+id/photo_display_edit_tags_button"
+        android:fillViewport="true">
+
+
+        <TextView
+            android:id="@+id/photo_display_tag_list"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:text="@string/no_tags"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/photo_display_image_view" />
+
+    </ScrollView>
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
