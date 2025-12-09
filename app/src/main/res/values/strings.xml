@@ -3,4 +3,37 @@
 
     <string name="add_album_duplicate">This album name already exists.</string>
     <string name="add_album_success">The album was created.</string>
+    <string name="back">back</string>
+    <string name="todo">TODO</string>
+    <string name="Todo">TODO</string>
+    <string name="asd">asd</string>
+    <string name="cancel">cancel</string>
+    <string name="create">create</string>
+    <string name="add_album">add_album</string>
+    <string name="search">search</string>
+    <string name="tOdo">TODO</string>
+    <string name="album_name">album_name</string>
+    <string name="edit">edit</string>
+    <string name="Back">back</string>
+    <string name="add_tag">add tag</string>
+    <string name="textview">TextView</string>
+    <string name="bAck">back</string>
+    <string name="add_photo">add photo</string>
+    <string name="slideshow">slideshow</string>
+    <string name="baCk">back</string>
+    <string name="todO">TODO</string>
+    <string name="textvieW">TextView</string>
+    <string name="set_as_thumbnail">set as thumbnail</string>
+    <string name="move_to">move to…</string>
+    <string name="edit_tags">edit tags</string>
+    <string name="no_tags">No tags</string>
+    <string name="search_tags">Search tags</string>
+    <string name="searcH">search</string>
+    <string name="here">TODO</string>
+    <string name="wheeeeeee">TODO</string>
+    <string name="baCK">Back</string>
+    <string name="previous_picture">Previous Picture</string>
+    <string name="next_picture">Next Picture</string>
+    <string name="todoo">TODO</string>
+    <string name="empty_tagg">Empty Tag</string>
 </resources>
