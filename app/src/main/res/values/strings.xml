@@ -36,4 +36,9 @@
     <string name="next_picture">Next Picture</string>
     <string name="todoo">TODO</string>
     <string name="empty_tagg">Empty Tag</string>
+    <string name="Textview">TextView</string>
+    <string name="Cancel">cancel</string>
+    <string name="delete_album">delete album</string>
+    <string name="rename">rename</string>
+    <string name="Name">name</string>
 </resources>
