@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/photo"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -13,7 +12,7 @@
         android:layout_marginStart="177dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="176dp"
-        android:text="TextView"
+        android:text="@string/textview"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,7 +24,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginTop="36dp"
         android:onClick="onBackButtonPressed"
-        android:text="back"
+        android:text="@string/bAck"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -36,7 +35,7 @@
         android:layout_marginTop="36dp"
         android:layout_marginEnd="16dp"
         android:onClick="onAddPhotoButtonPressed"
-        android:text="add photo"
+        android:text="@string/add_photo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -57,7 +56,7 @@
         android:layout_marginEnd="148dp"
         android:layout_marginBottom="4dp"
         android:onClick="onSlideshowButtonPressed"
-        android:text="slideshow"
+        android:text="@string/slideshow"
         app:layout_constraintBottom_toTopOf="@+id/recycler_photos"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/photo_view_album_name"
